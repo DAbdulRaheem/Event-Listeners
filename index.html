@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-top: 20%;
+            margin-left: 45%;
+            font-family: Arial, sans-serif;
+        }
+        #container {
+            background-color: #333;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Store Your Data</h1>
+        <div class="input-group">
+            <input type="text" id="inputdata" placeholder="Enter your data here">
+        </div>
+        <div class="output-group">
+            <label for="container">Stored Data:</label>
+            <textarea rows="10" cols="40" id="container" readonly></textarea>
+        </div>
+        <button id="clearBtn" class="clear-btn">Clear All</button>
+    </div>
+    <script>
+        const input_data = document.getElementById("inputdata");
+        const textarea = document.getElementById("container");
+        const clearBtn = document.getElementById("clearBtn");
+
+        function loadData() {
+            const storedData = localStorage.getItem("data");
+            textarea.value = storedData ? storedData : "";
+        }
+
+        function storeData() {
+            const data = input_data.value.trim();
+            if (data) {
+                textarea.value += data + "\n";
+                localStorage.setItem("data", textarea.value);
+                input_data.value = "";
+                input_data.focus();
+            }
+        }
+
+        function clearData() {
+            textarea.value = "";
+            localStorage.removeItem("data");
+            input_data.focus();
+        }
+
+        clearBtn.addEventListener("click", clearData);
+
+        input_data.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                storeData();
+                event.preventDefault();
+            }
+        });
+
+        loadData();
+    </script>
+   </body>
+</html>
